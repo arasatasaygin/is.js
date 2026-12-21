@@ -424,6 +424,12 @@
             it('should return false if the given value is undefined', function() {
                 expect(is.url(undefined)).to.be.false;
             });
+            it('should not hang on a long hostname that is not a url', function() {
+                var value = 'http://foobar' + new Array(23).join('.00') + '.';
+                var start = Date.now();
+                expect(is.url(value)).to.be.false;
+                expect(Date.now() - start).to.be.below(100);
+            });
         });
         checkApi('url');
 
