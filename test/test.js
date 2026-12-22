@@ -424,6 +424,12 @@
             it('should return false if the given value is undefined', function() {
                 expect(is.url(undefined)).to.be.false;
             });
+            it('should not hang on a long hostname that is not a url', function() {
+                var value = 'http://foobar' + new Array(23).join('.00') + '.';
+                var start = Date.now();
+                expect(is.url(value)).to.be.false;
+                expect(Date.now() - start).to.be.below(100);
+            });
         });
         checkApi('url');
 
@@ -439,6 +445,12 @@
             });
             it('should return false if the given value is undefined', function() {
                 expect(is.email(undefined)).to.be.false;
+            });
+            it('should accept subdomains and quoted local parts', function() {
+                expect(is.email('test@mail.test.co.uk')).to.be.true;
+                expect(is.email('"first last"@test.com')).to.be.true;
+                expect(is.email('test@test.com1')).to.be.false;
+                expect(is.email('test@-test.com')).to.be.false;
             });
         });
         checkApi('email');
