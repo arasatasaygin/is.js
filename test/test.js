@@ -446,6 +446,12 @@
             it('should return false if the given value is undefined', function() {
                 expect(is.email(undefined)).to.be.false;
             });
+            it('should accept subdomains and quoted local parts', function() {
+                expect(is.email('test@mail.test.co.uk')).to.be.true;
+                expect(is.email('"first last"@test.com')).to.be.true;
+                expect(is.email('test@test.com1')).to.be.false;
+                expect(is.email('test@-test.com')).to.be.false;
+            });
         });
         checkApi('email');
 
