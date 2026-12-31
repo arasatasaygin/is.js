@@ -1189,4 +1189,16 @@
         checkApi('inArray', ['not']);
     });
 
+    describe('environment checks', function() {
+        describe('is.offline', function() {
+            it('should return the negation of is.online without throwing', function() {
+                expect(is.offline()).to.equal(!is.online());
+            });
+            it('should support the not interface', function() {
+                expect(is.not.offline()).to.equal(is.online());
+            });
+        });
+        checkApi('offline', ['not']);
+    });
+
 }(this));
